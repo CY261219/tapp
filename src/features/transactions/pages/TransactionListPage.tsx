@@ -25,20 +25,9 @@ export default function TransactionListPage() {
 
   const handleAdd = () => navigate('/transactions/add')
 
-  const actionButton = (
-    <button
-      type="button"
-      onClick={handleAdd}
-      aria-label="Tambah Transaksi"
-      className="flex items-center justify-center w-11 h-11 rounded-full text-zinc-900 hover:bg-zinc-100 active:bg-zinc-200 transition-colors"
-    >
-      <Plus size={24} strokeWidth={2.5} />
-    </button>
-  )
-
   return (
-    <div className="flex flex-col min-h-full bg-canvas">
-      <PageHeader title="Daftar Transaksi" action={actionButton} />
+    <div className="flex flex-col min-h-full bg-canvas relative pb-20">
+      <PageHeader title="Daftar Transaksi" />
 
       <div className="flex flex-col gap-3 p-4">
         {transactions === undefined ? (
@@ -55,6 +44,16 @@ export default function TransactionListPage() {
           ))
         )}
       </div>
+
+      {/* Floating Action Button */}
+      <button
+        type="button"
+        onClick={handleAdd}
+        className="fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom,0px))] flex items-center justify-center w-14 h-14 bg-zinc-900 text-white rounded-full shadow-lg hover:bg-zinc-800 active:scale-95 transition-all z-40"
+        aria-label="Tambah Transaksi"
+      >
+        <Plus size={28} strokeWidth={2.5} />
+      </button>
     </div>
   )
 }
