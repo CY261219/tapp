@@ -25,10 +25,9 @@ export default function ConfirmDialog({
   if (!isOpen) return null
 
   return (
-    /* Backdrop */
     <div
       role="presentation"
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 backdrop-blur-sm px-4 pb-8"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 backdrop-blur-sm px-4"
       onClick={onCancel}
     >
       {/* Dialog panel */}
