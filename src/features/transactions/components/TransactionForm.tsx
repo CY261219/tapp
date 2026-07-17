@@ -52,8 +52,8 @@ export default function TransactionForm({
     defaultValues: {
       customer_id: '',
       customer_name: '',
-      quantity: 0,
-      price_per_egg: 0,
+      quantity: '' as unknown as number,
+      price_per_egg: '' as unknown as number,
       payment_status: 'unpaid',
       purchase_date: new Date().toISOString().split('T')[0],
       notes: '',
@@ -97,6 +97,7 @@ export default function TransactionForm({
           type="number"
           inputMode="numeric"
           min="1"
+          placeholder="0"
           label="Jumlah (Butir)"
           error={errors.quantity?.message}
           {...register('quantity')}
@@ -105,6 +106,7 @@ export default function TransactionForm({
           type="number"
           inputMode="numeric"
           min="1"
+          placeholder="0"
           label="Harga Satuan"
           error={errors.price_per_egg?.message}
           {...register('price_per_egg')}
