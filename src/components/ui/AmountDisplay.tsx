@@ -6,6 +6,7 @@ interface AmountDisplayProps {
   amount: number
   size?: Size
   className?: string
+  isPrivate?: boolean
 }
 
 const SIZE_CLASS: Record<Size, string> = {
@@ -19,10 +20,11 @@ export default function AmountDisplay({
   amount,
   size = 'md',
   className = 'text-zinc-900',
+  isPrivate = false,
 }: AmountDisplayProps) {
   return (
     <span className={`${SIZE_CLASS[size]} ${className} tabular-nums`}>
-      {formatIDR(amount)}
+      {isPrivate ? 'Rp •••••••' : formatIDR(amount)}
     </span>
   )
 }
