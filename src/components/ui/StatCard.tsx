@@ -10,9 +10,10 @@ interface StatCardProps {
   suffix?: string
   trend?: 'up' | 'down'
   className?: string
+  isPrivate?: boolean
 }
 
-export default function StatCard({ title, value, icon: Icon, isCurrency, suffix, trend, className = '' }: StatCardProps) {
+export default function StatCard({ title, value, icon: Icon, isCurrency, suffix, trend, className = '', isPrivate = false }: StatCardProps) {
   const displayValue = isCurrency && typeof value === 'number' ? formatIDR(Math.abs(value)) : value
   
   return (
@@ -29,8 +30,12 @@ export default function StatCard({ title, value, icon: Icon, isCurrency, suffix,
         {trend === 'up' && <TrendingUp size={16} className="text-green-500" />}
         {trend === 'down' && <TrendingDown size={16} className="text-red-500" />}
         <p className="text-xl font-bold leading-tight text-zinc-900">
-          {isCurrency && typeof value === 'number' && value < 0 ? '-' : ''}
-          {displayValue}{suffix || ''}
+          {isPrivate && isCurrency ? '•••••••' : (
+            <>
+              {isCurrency && typeof value === 'number' && value < 0 ? '-' : ''}
+              {displayValue}{suffix || ''}
+            </>
+          )}
         </p>
       </div>
     </div>

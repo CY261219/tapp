@@ -3,22 +3,43 @@ import StatCard from '@/components/ui/StatCard'
 import LoadingSpinner from '@/components/ui/LoadingSpinner'
 import SalesSummary from '../components/SalesSummary'
 import { useDashboard } from '../hooks/useDashboard'
-import { Wallet, TrendingUp, Egg, AlertCircle } from 'lucide-react'
+import { Wallet, TrendingUp, Egg, AlertCircle, Eye, EyeOff } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { useState } from 'react'
 
 export default function DashboardPage() {
   const { stats, todayStats, isLoading } = useDashboard()
+  const [hideBalances, setHideBalances] = useState(() => {
+    return localStorage.getItem('tapp_privacy') === 'true'
+  })
+
+  const togglePrivacy = () => {
+    const next = !hideBalances
+    setHideBalances(next)
+    localStorage.setItem('tapp_privacy', String(next))
+  }
 
   return (
     <div className="flex flex-col min-h-full bg-canvas">
-      <PageHeader title="Dashboard" />
+      <PageHeader 
+        title="Dashboard" 
+        action={
+          <button 
+            onClick={togglePrivacy} 
+            className="p-2 text-zinc-500 hover:text-zinc-900 transition-colors rounded-full active:bg-zinc-100"
+            aria-label={hideBalances ? "Tampilkan Saldo" : "Sembunyikan Saldo"}
+          >
+            {hideBalances ? <EyeOff size={24} /> : <Eye size={24} />}
+          </button>
+        }
+      />
       
       {isLoading || !stats || !todayStats ? (
         <LoadingSpinner fullPage />
       ) : (
         <div className="flex flex-col gap-6 px-4 py-5">
           {/* Main Today Summary */}
-          <SalesSummary report={todayStats} />
+          <SalesSummary report={todayStats} isPrivate={hideBalances} />
           
           {/* All-time stats grid */}
           <section aria-labelledby="section-all-time" className="flex flex-col gap-3">
@@ -34,6 +55,7 @@ export default function DashboardPage() {
                 value={stats.totalRevenue}
                 icon={Wallet}
                 isCurrency
+                isPrivate={hideBalances}
               />
               <StatCard
                 title="Total Profit"
@@ -41,6 +63,7 @@ export default function DashboardPage() {
                 icon={TrendingUp}
                 isCurrency
                 trend={stats.totalProfit >= 0 ? 'up' : 'down'}
+                isPrivate={hideBalances}
               />
               <StatCard
                 title="Telur Terjual"

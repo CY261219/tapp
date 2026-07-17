@@ -5,9 +5,10 @@ import type { PeriodReport } from '@/features/reports/services/reportService'
 
 interface SalesSummaryProps {
   report: PeriodReport
+  isPrivate?: boolean
 }
 
-export default function SalesSummary({ report }: SalesSummaryProps) {
+export default function SalesSummary({ report, isPrivate = false }: SalesSummaryProps) {
   return (
     <Card className="flex flex-col gap-4 bg-gradient-to-br from-zinc-900 to-zinc-800 text-white border-0 shadow-lg relative overflow-hidden">
       {/* Decorative background element */}
@@ -21,6 +22,7 @@ export default function SalesSummary({ report }: SalesSummaryProps) {
           amount={report.totalSales} 
           size="xl" 
           className="text-white"
+          isPrivate={isPrivate}
         />
       </div>
 
@@ -31,9 +33,13 @@ export default function SalesSummary({ report }: SalesSummaryProps) {
         </div>
         <div className="flex flex-col gap-1">
           <span className="text-xs text-zinc-400">Est. Profit</span>
-          <span className={`text-sm font-semibold ${report.totalProfit >= 0 ? 'text-green-400' : 'text-red-400'}`}>
-            {report.totalProfit >= 0 ? '+' : '-'}
-            Rp {Math.abs(report.totalProfit).toLocaleString('id-ID')}
+          <span className={`text-sm font-semibold ${!isPrivate && report.totalProfit >= 0 ? 'text-green-400' : (!isPrivate ? 'text-red-400' : 'text-zinc-300')}`}>
+            {isPrivate ? '•••••••' : (
+              <>
+                {report.totalProfit >= 0 ? '+' : '-'}
+                Rp {Math.abs(report.totalProfit).toLocaleString('id-ID')}
+              </>
+            )}
           </span>
         </div>
       </div>
