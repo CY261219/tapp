@@ -16,10 +16,12 @@ const AddPaymentPage = lazy(() => import('@/features/payments/pages/AddPaymentPa
 const ReportsPage = lazy(() => import('@/features/reports/pages/ReportsPage'))
 const SettingsPage = lazy(() => import('@/features/settings/pages/SettingsPage'))
 
+import AnimatedPage from '@/components/layout/AnimatedPage'
+
 function SuspenseWrapper({ children }: { children: React.ReactNode }) {
   return (
     <Suspense fallback={<LoadingSpinner fullPage />}>
-      {children}
+      <AnimatedPage>{children}</AnimatedPage>
     </Suspense>
   )
 }

@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useNavigate } from 'react-router-dom'
 import { Plus, ArrowLeftRight } from 'lucide-react'
@@ -46,14 +47,15 @@ export default function TransactionListPage() {
       </div>
 
       {/* Floating Action Button */}
-      <button
+      <motion.button
+        whileTap={{ scale: 0.9 }}
         type="button"
         onClick={handleAdd}
-        className="fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom,0px))] flex items-center justify-center w-14 h-14 bg-zinc-900 text-white rounded-full shadow-lg hover:bg-zinc-800 active:scale-95 transition-all z-40"
+        className="fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom,0px))] flex items-center justify-center w-14 h-14 bg-zinc-900 text-white rounded-full shadow-lg hover:bg-zinc-800 transition-colors z-40"
         aria-label="Tambah Transaksi"
       >
         <Plus size={28} strokeWidth={2.5} />
-      </button>
+      </motion.button>
     </div>
   )
 }

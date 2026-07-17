@@ -1,10 +1,11 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import type { HTMLMotionProps } from 'framer-motion'
 import LoadingSpinner from './LoadingSpinner'
 
 type Variant = 'primary' | 'secondary' | 'danger' | 'ghost'
 type Size = 'sm' | 'md' | 'lg'
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface ButtonProps extends Omit<HTMLMotionProps<"button">, 'children'> {
   variant?: Variant
   size?: Size
   loading?: boolean
@@ -25,6 +26,8 @@ const SIZE_CLASS: Record<Size, string> = {
   lg: 'h-12 px-6   text-[0.9375rem] rounded-xl',
 }
 
+import { motion } from 'framer-motion'
+
 export default function Button({
   variant = 'primary',
   size = 'md',
@@ -38,7 +41,8 @@ export default function Button({
   const isDisabled = disabled || loading
 
   return (
-    <button
+    <motion.button
+      whileTap={!isDisabled ? { scale: 0.96 } : undefined}
       type="button"
       disabled={isDisabled}
       className={[
@@ -53,6 +57,6 @@ export default function Button({
       {...props}
     >
       {loading ? <LoadingSpinner size="sm" /> : children}
-    </button>
+    </motion.button>
   )
 }
